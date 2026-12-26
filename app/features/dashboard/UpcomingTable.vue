@@ -1,0 +1,50 @@
+<script setup lang="ts">
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import DueLabel from "@/features/board/DueLabel.vue";
+import StatusLabel from "@/features/board/StatusLabel.vue";
+import TagList from "@/features/board/TagList.vue";
+import { formatDate } from "@/features/cards/dates";
+import type { StudyCard } from "@/features/cards/types";
+
+/** 아직 끝나지 않은 카드 중 마감일이 있는 것을 마감 순으로 */
+defineProps<{ cards: StudyCard[]; today: string }>();
+</script>
+
+<template>
+  <Card class="shadow-none ring-border">
+    <CardHeader>
+      <CardTitle class="text-lg leading-7">마감 예정 카드</CardTitle>
+      <CardDescription>완료하지 않은 카드를 마감일 순서로 보여 줍니다.</CardDescription>
+    </CardHeader>
+    <CardContent>
+      <p v-if="cards.length === 0" class="py-8 text-center text-sm text-muted-foreground">
+        마감이 정해진 카드가 없어요.
+      </p>
+      <Table v-else>
+        <TableHeader>
+          <TableRow>
+            <TableHead>제목</TableHead>
+            <TableHead class="w-24">상태</TableHead>
+            <TableHead class="hidden md:table-cell">태그</TableHead>
+            <TableHead class="w-32">마감일</TableHead>
+            <TableHead class="w-24 text-right">남은 기간</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow v-for="card in cards" :key="card.id">
+            <TableCell class="max-w-64 truncate font-medium">{{ card.title }}</TableCell>
+            <TableCell><StatusLabel :status="card.status" /></TableCell>
+            <TableCell class="hidden md:table-cell">
+              <TagList :tags="card.tags" :max="2" class="flex-nowrap" />
+            </TableCell>
+            <TableCell class="text-muted-foreground tabular-nums">
+              {{ card.dueDate ? formatDate(card.dueDate) : "-" }}
+            </TableCell>
+            <TableCell class="text-right"><DueLabel :due-date="card.dueDate" :today="today" /></TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </CardContent>
+  </Card>
+</template>

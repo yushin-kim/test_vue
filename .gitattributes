@@ -1,0 +1,5 @@
+# 모든 텍스트 파일을 LF로 저장·체크아웃 (Prettier 기본값과 맞춤)
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.svg text

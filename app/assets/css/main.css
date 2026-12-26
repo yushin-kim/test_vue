@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn-vue/tailwind.css";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * 모션 기본값: DESIGN.md motion.fast (호버·포커스 120ms, ease-out).
+ * transition-colors 같은 전환 클래스에 duration-*을 따로 쓰지 않으면 이 값이 적용된다.
+ * 패널 열림·닫힘처럼 200ms가 필요한 곳만 duration-200을 붙인다.
+ */
+@theme {
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/*
+ * 디자인 토큰: 루트의 DESIGN.md 기준.
+ * 코드에서는 hex 값을 직접 쓰지 말고 Tailwind 클래스(bg-primary, text-status-doing 등)로만 사용한다.
+ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* StudyBoard 전용 상태 색 */
+  --color-status-todo: var(--status-todo);
+  --color-status-doing: var(--status-doing);
+  --color-status-done: var(--status-done);
+  --color-due-soon: var(--due-soon);
+  --color-overdue: var(--overdue);
+
+  /* DESIGN.md rounded: sm 6px / md 8px / lg 10px */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* DESIGN.md motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #eef2ff;
+  --accent-foreground: #3730a3;
+  --destructive: #dc2626;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #4f46e5;
+
+  --status-todo: #64748b;
+  --status-doing: #2563eb;
+  --status-done: #16a34a;
+  --due-soon: #d97706;
+  --overdue: #dc2626;
+
+  --chart-1: #4f46e5;
+  --chart-2: #2563eb;
+  --chart-3: #16a34a;
+  --chart-4: #d97706;
+  --chart-5: #64748b;
+
+  --sidebar: #fafafa;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #4f46e5;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef2ff;
+  --sidebar-accent-foreground: #3730a3;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #4f46e5;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #818cf8;
+  --primary-foreground: #0a0a0a;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #1e1b4b;
+  --accent-foreground: #e0e7ff;
+  --destructive: #ef4444;
+  --border: #262626;
+  --input: #262626;
+  --ring: #818cf8;
+
+  --status-todo: #94a3b8;
+  --status-doing: #60a5fa;
+  --status-done: #4ade80;
+  --due-soon: #fbbf24;
+  --overdue: #f87171;
+
+  --chart-1: #818cf8;
+  --chart-2: #60a5fa;
+  --chart-3: #4ade80;
+  --chart-4: #fbbf24;
+  --chart-5: #94a3b8;
+
+  --sidebar: #111111;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #818cf8;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #1e1b4b;
+  --sidebar-accent-foreground: #e0e7ff;
+  --sidebar-border: #262626;
+  --sidebar-ring: #818cf8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/*
+ * 호버 공통 유틸리티. 화면을 만들 때 hover:* 를 직접 조합하지 말고 아래에서 골라 쓴다.
+ * - 그림자·크기 변화(scale)·떠오르기 효과는 쓰지 않는다 (DESIGN.md Elevation).
+ * - 같은 모양을 키보드 포커스(focus-visible)에도 적용해, 탭 이동 시에도 위치가 보이게 한다.
+ * - 카드 안의 아이콘·제목처럼 자식 요소를 바꿀 때는 부모에 group/이름, 자식에 group-hover/이름:* 을 쓴다.
+ *
+ *   hover-card    클릭·선택 대상이 되는 카드 (통계 카드, 보드 카드)     옅은 인디고 배경 + 인디고 테두리
+ *   hover-row     목록 항목, 표 행 같은 줄 단위 요소                    회색 배경
+ *   hover-accent  칩, 작은 메뉴 항목 등 강조형 버튼 모양 요소          인디고 배경 + 인디고 글자
+ *   hover-text    흐린 글자 링크 (목차, 보조 링크)                     글자를 본문 색으로
+ */
+@utility hover-card {
+  @apply transition-[background-color,box-shadow] hover:bg-accent/40 hover:ring-primary/40 focus-visible:bg-accent/40 focus-visible:ring-primary/40;
+}
+
+@utility hover-row {
+  @apply transition-colors hover:bg-muted focus-visible:bg-muted;
+}
+
+@utility hover-accent {
+  @apply transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground;
+}
+
+@utility hover-text {
+  @apply transition-colors hover:text-foreground focus-visible:text-foreground;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

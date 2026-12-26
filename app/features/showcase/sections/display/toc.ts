@@ -1,0 +1,26 @@
+import type { TocItem } from "@/features/showcase/showcase-section";
+
+export const displayToc: TocItem[] = [
+  { id: "badge", title: "Badge" },
+  { id: "avatar", title: "Avatar" },
+  { id: "card", title: "Card" },
+  { id: "alert", title: "Alert" },
+  { id: "empty", title: "Empty" },
+  { id: "item", title: "Item" },
+  { id: "separator", title: "Separator" },
+  { id: "skeleton", title: "Skeleton" },
+  { id: "spinner", title: "Spinner" },
+  { id: "progress", title: "Progress" },
+  { id: "table", title: "Table" },
+  { id: "aspect-ratio", title: "Aspect Ratio" },
+  { id: "carousel", title: "Carousel" },
+  { id: "chart", title: "Chart" },
+  { id: "accordion", title: "Accordion" },
+  { id: "collapsible", title: "Collapsible" },
+  { id: "tabs", title: "Tabs" },
+  { id: "scroll-area", title: "Scroll Area" },
+  { id: "resizable", title: "Resizable" },
+  { id: "breadcrumb", title: "Breadcrumb" },
+  { id: "pagination", title: "Pagination" },
+  { id: "sidebar", title: "Sidebar" },
+];
