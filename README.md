@@ -12,6 +12,7 @@ npm run dev                   # http://localhost:3001
 
 - [개발 환경](docs/DEV_ENV.md): 설치, DB, 실행 방법, 폴더 구조, 직접 고친 UI 컴포넌트
 - [페이지 흐름](docs/PAGE_FLOW.md): 주소별 실행 파일, 서버와 브라우저의 역할, 데이터 흐름, 주기 작업
+- [다음 학습 로드맵](docs/ROADMAP.md): 레슨을 마친 뒤 공부할 것 8단계와 단계별 완료 기준
 - [디자인 기준](DESIGN.md): 색, 글꼴, 간격, 컴포넌트 규칙
 
 ## React 프로젝트와 비교
