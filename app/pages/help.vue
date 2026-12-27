@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ArrowRight } from "@lucide/vue";
+
 import { mainNav, plannedNav } from "@/components/layout/nav";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -42,6 +44,9 @@ const dueHelp = [
   { dueDate: SAMPLE_TODAY, text: "오늘이 마감인 카드" },
   { dueDate: addDays(SAMPLE_TODAY, -2), text: "마감이 지난 카드" },
 ];
+
+// 펼침 항목: 줄 전체에 배경을 깔아 어디를 누르는지 보이게 하고, 기본 밑줄 효과는 끈다
+const triggerClass = "rounded-none px-4 py-3 hover-row hover:no-underline";
 </script>
 
 <template>
@@ -66,11 +71,23 @@ const dueHelp = [
 
     <section id="screens" aria-labelledby="screens-title" class="scroll-mt-20 space-y-3">
       <h3 id="screens-title" class="text-lg leading-7 font-semibold">화면 안내</h3>
-      <ul class="divide-y rounded-lg border">
-        <li v-for="screen in screens" :key="screen.href" class="flex gap-3 p-4">
-          <component :is="screen.icon" class="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <div class="min-w-0 space-y-1 text-sm leading-6">
-            <NuxtLink :to="screen.href" class="font-semibold underline underline-offset-4">
+      <ul class="grid gap-4">
+        <li
+          v-for="screen in screens"
+          :key="screen.href"
+          class="group/screen relative flex gap-3 rounded-lg hover-card bg-card p-4 ring-1 ring-border"
+        >
+          <component
+            :is="screen.icon"
+            class="mt-0.5 size-5 shrink-0 text-muted-foreground transition-colors group-hover/screen:text-primary"
+            aria-hidden="true"
+          />
+          <div class="min-w-0 flex-1 space-y-1 text-sm leading-6">
+            <!-- after:inset-0: 링크 이름은 제목만 읽히게 두고, 누를 수 있는 영역만 카드 전체로 넓힌다 -->
+            <NuxtLink
+              :to="screen.href"
+              class="font-semibold outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
+            >
               {{ screen.title }}
             </NuxtLink>
             <p>{{ screen.summary }}</p>
@@ -78,6 +95,10 @@ const dueHelp = [
               <li v-for="tip in screen.tips" :key="tip"><RichText :text="tip" /></li>
             </ul>
           </div>
+          <ArrowRight
+            class="mt-1 size-4 shrink-0 text-muted-foreground transition group-hover/screen:translate-x-0.5 group-hover/screen:text-primary"
+            aria-hidden="true"
+          />
         </li>
       </ul>
       <p class="text-sm text-muted-foreground">메뉴에 ‘예정’으로 표시된 화면({{ planned }})은 아직 열 수 없습니다.</p>
@@ -119,20 +140,33 @@ const dueHelp = [
         <h3 id="lessons-title" class="text-lg leading-7 font-semibold">레슨 요약</h3>
         <p class="text-sm text-muted-foreground">묶음을 펼치면 레슨마다 무엇을 배우는지 볼 수 있습니다.</p>
       </div>
-      <Accordion type="multiple" class="rounded-lg border px-4">
+      <Accordion type="multiple" class="overflow-hidden rounded-lg border">
         <AccordionItem v-for="part in parts" :key="part.id" :value="part.id">
-          <AccordionTrigger>
+          <AccordionTrigger :class="triggerClass">
             <span>
               {{ part.title }}
               <span class="ml-1 font-normal text-muted-foreground tabular-nums">{{ part.lessons.length }}개</span>
               <span class="block font-normal text-muted-foreground">{{ part.description }}</span>
             </span>
           </AccordionTrigger>
-          <AccordionContent>
-            <ul class="space-y-2">
+          <!-- 줄 전체가 링크라서 AccordionContent가 링크에 넣는 밑줄은 끈다 -->
+          <AccordionContent class="px-2 [&_a]:no-underline">
+            <ul>
               <li v-for="lesson in part.lessons" :key="lesson.slug">
-                <NuxtLink :to="lessonHref(lesson.slug)" class="font-medium">{{ lesson.title }}</NuxtLink>
-                <p class="text-muted-foreground">{{ lesson.summary }}</p>
+                <NuxtLink
+                  :to="lessonHref(lesson.slug)"
+                  class="group/lesson flex items-center gap-3 rounded-md hover-row px-2 py-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <component
+                    :is="lesson.icon"
+                    class="size-4 shrink-0 text-muted-foreground transition-colors group-hover/lesson:text-primary"
+                    aria-hidden="true"
+                  />
+                  <span class="min-w-0">
+                    <span class="block font-medium">{{ lesson.title }}</span>
+                    <span class="block text-muted-foreground">{{ lesson.summary }}</span>
+                  </span>
+                </NuxtLink>
               </li>
             </ul>
           </AccordionContent>
@@ -142,10 +176,12 @@ const dueHelp = [
 
     <section id="faq" aria-labelledby="faq-title" class="scroll-mt-20 space-y-3">
       <h3 id="faq-title" class="text-lg leading-7 font-semibold">자주 묻는 질문</h3>
-      <Accordion type="multiple" class="rounded-lg border px-4">
+      <Accordion type="multiple" class="overflow-hidden rounded-lg border">
         <AccordionItem v-for="faq in faqs" :key="faq.id" :value="faq.id">
-          <AccordionTrigger>{{ faq.question }}</AccordionTrigger>
-          <AccordionContent class="leading-6 text-muted-foreground"><RichText :text="faq.answer" /></AccordionContent>
+          <AccordionTrigger :class="triggerClass">{{ faq.question }}</AccordionTrigger>
+          <AccordionContent class="px-4 leading-6 text-muted-foreground"
+            ><RichText :text="faq.answer"
+          /></AccordionContent>
         </AccordionItem>
       </Accordion>
     </section>

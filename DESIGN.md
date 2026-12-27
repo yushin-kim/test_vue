@@ -185,6 +185,7 @@ StudyBoard 전용 상태 색은 `main.css`에 `--status-todo`, `--status-doing`,
 - 네 클래스 모두 키보드 포커스(`focus-visible`)에도 같은 모양을 적용한다.
 - 전환 시간 기본값이 120ms라서 `transition-colors`만 쓰고 `duration-*`은 붙이지 않는다. 200ms가 필요한 패널만 `duration-200`.
 - 카드 안의 아이콘·제목 같은 자식은 부모에 `group/이름`, 자식에 `transition-colors group-hover/이름:text-primary`처럼 쓴다.
+- 다른 화면으로 가는 카드에는 화살표 아이콘을 두고, 호버하면 가는 방향으로 2px(`translate-x-0.5`)만 움직인다.
 - 그림자, `scale`, 위로 떠오르기 효과는 쓰지 않는다.
 - 호버에만 정보를 숨기지 않는다. 터치 기기에는 호버가 없다.
 - `cursor-pointer`는 실제로 눌리는 요소에만 붙인다.

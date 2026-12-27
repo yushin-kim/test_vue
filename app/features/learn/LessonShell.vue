@@ -2,7 +2,6 @@
 import { ArrowLeft, ArrowRight, FileCode2 } from "@lucide/vue";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 
 import { lessonHref, lessons } from "./lessons";
 import RichText from "./RichText.vue";
@@ -73,19 +72,34 @@ const editorHref = (file: string) => encodeURI(`vscode://file/${projectRoot}/${f
       </ol>
     </section>
 
-    <nav aria-label="이전·다음 학습" class="flex justify-between gap-4 border-t pt-6">
-      <Button size="lg" variant="outline" as-child>
-        <NuxtLink :to="prev ? lessonHref(prev.slug) : '/learn'">
-          <ArrowLeft />
-          {{ prev ? prev.title : "학습 목차" }}
-        </NuxtLink>
-      </Button>
-      <Button v-if="next" size="lg" variant="outline" as-child>
-        <NuxtLink :to="lessonHref(next.slug)">
-          {{ next.title }}
-          <ArrowRight />
-        </NuxtLink>
-      </Button>
+    <nav aria-label="이전·다음 학습" class="grid gap-4 border-t pt-6 sm:grid-cols-2">
+      <NuxtLink
+        :to="prev ? lessonHref(prev.slug) : '/learn'"
+        class="group/prev flex items-center gap-3 rounded-lg hover-card bg-card p-4 ring-1 ring-border outline-none focus-visible:ring-3"
+      >
+        <ArrowLeft
+          class="size-4 shrink-0 text-muted-foreground transition group-hover/prev:-translate-x-0.5 group-hover/prev:text-primary"
+          aria-hidden="true"
+        />
+        <span class="min-w-0">
+          <span class="block text-xs text-muted-foreground">{{ prev ? "이전 레슨" : "처음으로" }}</span>
+          <span class="block truncate text-sm font-semibold">{{ prev ? prev.title : "학습 목차" }}</span>
+        </span>
+      </NuxtLink>
+      <NuxtLink
+        v-if="next"
+        :to="lessonHref(next.slug)"
+        class="group/next flex items-center justify-end gap-3 rounded-lg hover-card bg-card p-4 text-right ring-1 ring-border outline-none focus-visible:ring-3 sm:col-start-2"
+      >
+        <span class="min-w-0">
+          <span class="block text-xs text-muted-foreground">다음 레슨</span>
+          <span class="block truncate text-sm font-semibold">{{ next.title }}</span>
+        </span>
+        <ArrowRight
+          class="size-4 shrink-0 text-muted-foreground transition group-hover/next:translate-x-0.5 group-hover/next:text-primary"
+          aria-hidden="true"
+        />
+      </NuxtLink>
     </nav>
   </article>
 </template>

@@ -44,6 +44,7 @@ const rows = computed(() =>
         </li>
       </ul>
     </CardContent>
-    <CardFooter class="text-xs text-muted-foreground">완료한 카드는 보드의 ‘완료’ 칸에 모입니다.</CardFooter>
+    <!-- mt-auto: 옆 카드에 맞춰 높이가 늘어나도 바닥에 붙는다 -->
+    <CardFooter class="mt-auto text-xs text-muted-foreground">완료한 카드는 보드의 ‘완료’ 칸에 모입니다.</CardFooter>
   </Card>
 </template>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ArrowRight } from "@lucide/vue";
+
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { lessonHref, lessonParts, lessons } from "@/features/learn/lessons";
 
@@ -38,12 +40,18 @@ const parts = lessonParts.map((part) => ({
                 <div class="flex items-center gap-2 text-muted-foreground">
                   <component
                     :is="lesson.icon"
-                    class="size-5 transition-colors group-hover/lesson:text-primary"
+                    class="size-5 transition-colors group-hover/lesson:text-primary group-focus-visible/lesson:text-primary"
                     aria-hidden="true"
                   />
                   <span class="text-xs tabular-nums">{{ String(lesson.no).padStart(2, "0") }}</span>
+                  <ArrowRight
+                    class="ml-auto size-4 transition group-hover/lesson:translate-x-0.5 group-hover/lesson:text-primary group-focus-visible/lesson:text-primary"
+                    aria-hidden="true"
+                  />
                 </div>
-                <CardTitle class="text-base">{{ lesson.title }}</CardTitle>
+                <CardTitle class="text-base transition-colors group-hover/lesson:text-accent-foreground">{{
+                  lesson.title
+                }}</CardTitle>
                 <CardDescription>{{ lesson.summary }}</CardDescription>
               </CardHeader>
             </Card>
