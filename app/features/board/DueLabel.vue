@@ -4,7 +4,7 @@ import { AlarmClock, CalendarDays, CircleAlert } from "@lucide/vue";
 import { dueInfo, formatDate } from "@/features/cards/dates";
 import { cn } from "@/lib/utils";
 
-const props = defineProps<{ dueDate?: string; today: string; withDate?: boolean }>();
+const props = defineProps<{ dueDate: string | null; today: string; withDate?: boolean }>();
 
 const due = computed(() => (props.dueDate ? dueInfo(props.dueDate, props.today) : null));
 const icon = { overdue: CircleAlert, soon: AlarmClock, normal: CalendarDays };

@@ -3,7 +3,8 @@ import type { LucideIcon } from "@lucide/vue";
 
 export type Stat = {
   label: string;
-  value: number;
+  /** 계산할 수 없으면 "-" */
+  value: number | string;
   unit: string;
   icon: LucideIcon;
   /** 지난주 대비 증감. 없으면 표시하지 않는다. */

@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { ArrowRight } from "@lucide/vue";
 
-import { mainNav, plannedNav } from "@/components/layout/nav";
+import { mainNav } from "@/components/layout/nav";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import DueLabel from "@/features/board/DueLabel.vue";
 import StatusLabel from "@/features/board/StatusLabel.vue";
 import { DUE_SOON_DAYS, addDays } from "@/features/cards/dates";
-import { SAMPLE_TODAY } from "@/features/cards/sample-data";
 import { codeMap, faqs, firstSteps, screenGuides } from "@/features/help/content";
 import { lessonHref, lessonParts, lessons } from "@/features/learn/lessons";
 import RichText from "@/features/learn/RichText.vue";
@@ -27,7 +26,6 @@ const screens = mainNav.flatMap((item) => {
   const guide = screenGuides[item.href];
   return guide ? [{ ...item, ...guide }] : [];
 });
-const planned = plannedNav.map((item) => item.title).join(", ");
 
 const parts = lessonParts.map((part) => ({ ...part, lessons: lessons.filter((l) => l.part === part.id) }));
 
@@ -37,12 +35,13 @@ const statusHelp = [
   { status: "done", text: "공부를 마친 주제" },
 ] as const;
 
-// 실제 화면과 같은 컴포넌트로 보여 주려고, 기준일에서 날짜를 더하고 빼 예시를 만든다
+// 실제 화면과 같은 컴포넌트로 보여 주려고, 기준일에서 날짜를 더하고 빼 예시를 만든다. 차이만 쓰므로 어느 날이든 된다.
+const EXAMPLE_TODAY = "2026-12-05";
 const dueHelp = [
-  { dueDate: addDays(SAMPLE_TODAY, DUE_SOON_DAYS + 4), text: "마감까지 남은 날짜" },
-  { dueDate: addDays(SAMPLE_TODAY, DUE_SOON_DAYS - 1), text: `마감 임박. ${DUE_SOON_DAYS}일 이내로 남은 카드` },
-  { dueDate: SAMPLE_TODAY, text: "오늘이 마감인 카드" },
-  { dueDate: addDays(SAMPLE_TODAY, -2), text: "마감이 지난 카드" },
+  { dueDate: addDays(EXAMPLE_TODAY, DUE_SOON_DAYS + 4), text: "마감까지 남은 날짜" },
+  { dueDate: addDays(EXAMPLE_TODAY, DUE_SOON_DAYS - 1), text: `마감 임박. ${DUE_SOON_DAYS}일 이내로 남은 카드` },
+  { dueDate: EXAMPLE_TODAY, text: "오늘이 마감인 카드" },
+  { dueDate: addDays(EXAMPLE_TODAY, -2), text: "마감이 지난 카드" },
 ];
 
 // 펼침 항목: 줄 전체에 배경을 깔아 어디를 누르는지 보이게 하고, 기본 밑줄 효과는 끈다
@@ -55,7 +54,7 @@ const triggerClass = "rounded-none px-4 py-3 hover-row hover:no-underline";
       <h2 class="text-2xl leading-8 font-bold tracking-tight">도움말</h2>
       <p class="max-w-2xl text-sm leading-6 text-muted-foreground">
         StudyBoard는 공부 계획을 카드로 관리하는 화면을 만들며 Vue와 Nuxt를 배우는 학습용 사이트입니다. 레슨
-        {{ lessons.length }}개와 화면 부품 예제가 있고, 대시보드는 샘플 데이터로 보여 줍니다.
+        {{ lessons.length }}개와 화면 부품 예제가 있고, 카드는 DB에 저장됩니다.
       </p>
       <nav aria-label="도움말 목차" class="flex flex-wrap gap-2">
         <a
@@ -101,7 +100,6 @@ const triggerClass = "rounded-none px-4 py-3 hover-row hover:no-underline";
           />
         </li>
       </ul>
-      <p class="text-sm text-muted-foreground">메뉴에 ‘예정’으로 표시된 화면({{ planned }})은 아직 열 수 없습니다.</p>
     </section>
 
     <section id="start" aria-labelledby="start-title" class="scroll-mt-20 space-y-3">
@@ -127,7 +125,7 @@ const triggerClass = "rounded-none px-4 py-3 hover-row hover:no-underline";
           <h4 class="text-sm font-semibold">남은 기간</h4>
           <dl class="space-y-2 text-sm">
             <div v-for="row in dueHelp" :key="row.dueDate" class="flex items-center gap-3">
-              <dt class="w-20 shrink-0"><DueLabel :due-date="row.dueDate" :today="SAMPLE_TODAY" /></dt>
+              <dt class="w-20 shrink-0"><DueLabel :due-date="row.dueDate" :today="EXAMPLE_TODAY" /></dt>
               <dd class="text-muted-foreground">{{ row.text }}</dd>
             </div>
           </dl>

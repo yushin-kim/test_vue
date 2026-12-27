@@ -8,7 +8,7 @@ defineProps<{ items: { id: string; text: string; time: string }[] }>();
   <Card class="shadow-none ring-border">
     <CardHeader>
       <CardTitle class="text-lg leading-7">최근 활동</CardTitle>
-      <CardDescription>카드를 추가하거나 옮긴 기록</CardDescription>
+      <CardDescription>카드를 추가하거나 완료한 기록</CardDescription>
     </CardHeader>
     <CardContent>
       <ol class="relative space-y-1 border-l pl-4">

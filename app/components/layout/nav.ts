@@ -15,15 +15,11 @@ export type NavItem = { title: string; href: string; icon: LucideIcon };
 
 export const mainNav: NavItem[] = [
   { title: "대시보드", href: "/", icon: LayoutDashboard },
+  { title: "보드", href: "/board", icon: KanbanSquare },
+  { title: "학습 통계", href: "/stats", icon: BarChart3 },
   { title: "컨트롤 예제", href: "/components", icon: Blocks },
   { title: "학습 목차", href: "/learn", icon: GraduationCap },
   { title: "도움말", href: "/help", icon: CircleQuestionMark },
-];
-
-/** 아직 만들지 않은 화면. 만들면 mainNav로 옮긴다. */
-export const plannedNav: NavItem[] = [
-  { title: "보드", href: "/board", icon: KanbanSquare },
-  { title: "학습 통계", href: "/stats", icon: BarChart3 },
   { title: "설정", href: "/settings", icon: Settings },
 ];
 

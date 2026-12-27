@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { BookOpenCheck, ChevronsUpDown, LogOut, UserRound } from "@lucide/vue";
 
-import { mainNav, plannedNav } from "@/components/layout/nav";
+import { mainNav } from "@/components/layout/nav";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -20,16 +20,17 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar";
 import { lessonHref, lessonParts, lessons } from "@/features/learn/lessons";
+import { useSettings } from "@/features/settings/useSettings";
 
 const route = useRoute();
 const { setOpenMobile } = useSidebar();
+const { settings } = useSettings();
 
 // 끝의 "/"가 있어도 같은 주소로 본다
 const path = computed(() => route.path.replace(/(.)\/$/, "$1"));
@@ -92,21 +93,6 @@ watch(path, () => setOpenMobile(false));
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>
-
-      <SidebarGroup>
-        <SidebarGroupLabel>로드맵 단계별 예정</SidebarGroupLabel>
-        <SidebarGroupContent>
-          <SidebarMenu>
-            <SidebarMenuItem v-for="item in plannedNav" :key="item.href">
-              <SidebarMenuButton disabled aria-disabled="true" :tooltip="`${item.title} (예정)`">
-                <component :is="item.icon" />
-                <span>{{ item.title }}</span>
-              </SidebarMenuButton>
-              <SidebarMenuBadge>예정</SidebarMenuBadge>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroupContent>
-      </SidebarGroup>
     </SidebarContent>
 
     <SidebarFooter>
@@ -116,11 +102,11 @@ watch(path, () => setOpenMobile(false));
             <DropdownMenuTrigger as-child>
               <SidebarMenuButton size="lg">
                 <Avatar class="size-8 rounded-md">
-                  <AvatarFallback class="rounded-md">YK</AvatarFallback>
+                  <AvatarFallback class="rounded-md">{{ settings.name.slice(0, 2).toUpperCase() }}</AvatarFallback>
                 </Avatar>
                 <div class="grid flex-1 text-left leading-tight">
-                  <span class="truncate text-sm font-medium">yskim</span>
-                  <span class="truncate text-xs text-muted-foreground">Vue 학습 중</span>
+                  <span class="truncate text-sm font-medium">{{ settings.name }}</span>
+                  <span class="truncate text-xs text-muted-foreground">{{ settings.bio }}</span>
                 </div>
                 <ChevronsUpDown class="ml-auto size-4" />
               </SidebarMenuButton>
@@ -128,10 +114,13 @@ watch(path, () => setOpenMobile(false));
             <DropdownMenuContent side="top" align="start" class="w-56">
               <DropdownMenuLabel>내 계정</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem disabled>
-                <UserRound />
-                프로필 (예정)
+              <DropdownMenuItem as-child>
+                <NuxtLink to="/settings#profile">
+                  <UserRound />
+                  프로필
+                </NuxtLink>
               </DropdownMenuItem>
+              <!-- 로그인이 없어 아직 쓸 수 없다 (docs/ROADMAP.md 6단계) -->
               <DropdownMenuItem disabled>
                 <LogOut />
                 로그아웃 (예정)

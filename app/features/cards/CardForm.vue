@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { toast } from "vue-sonner";
 
+import { MAX_TAGS, createCardSchema } from "#shared/cards/schema";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -8,35 +9,48 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { statusMeta, statusOrder, type CardStatus } from "@/features/cards/types";
+import { statusMeta, statusOrder, type CardStatus, type StudyCard } from "@/features/cards/types";
+import { refreshCards } from "@/features/cards/useCards";
+import { apiErrorMessage } from "@/lib/api-error";
 
+/** 카드 추가와 수정이 함께 쓰는 폼. card를 넘기면 수정이다. */
+const props = defineProps<{ card?: StudyCard }>();
 const emit = defineEmits<{ saved: [] }>();
 
-const MAX_TAGS = 5;
-
-const form = reactive({ title: "", description: "", status: "todo" as CardStatus, dueDate: "", tags: "" });
-const errors = ref<{ title?: string; tags?: string }>({});
+const form = reactive({
+  title: props.card?.title ?? "",
+  description: props.card?.description ?? "",
+  status: (props.card?.status ?? "todo") as CardStatus,
+  dueDate: props.card?.dueDate ?? "",
+  tags: props.card?.tags.join(", ") ?? "",
+});
+/** 칸 이름 → 오류 문구. 서버가 거절한 까닭은 form에 담는다. */
+const errors = ref<Record<string, string>>({});
 const pending = ref(false);
 
 async function handleSubmit() {
   if (pending.value) return;
-  const title = form.title.trim();
-  const tags = form.tags
-    .split(",")
-    .map((t) => t.trim())
-    .filter(Boolean);
 
+  // 서버와 같은 규칙으로 먼저 검사해서, 틀린 칸을 바로 알려 준다
+  const parsed = createCardSchema.safeParse({ ...form, tags: form.tags.split(","), dueDate: form.dueDate || null });
   errors.value = {};
-  if (!title) errors.value.title = "제목을 입력해 주세요.";
-  if (tags.length > MAX_TAGS) errors.value.tags = `태그는 ${MAX_TAGS}개까지 넣을 수 있어요.`;
-  if (errors.value.title || errors.value.tags) return;
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) errors.value[String(issue.path[0])] ??= issue.message;
+    return;
+  }
 
   pending.value = true;
-  // 서버 저장을 흉내 내는 지연. 보드 화면을 만들 때 $fetch("/api/cards")로 바꾼다.
-  await new Promise((resolve) => setTimeout(resolve, 600));
+  try {
+    const { status, ...content } = parsed.data;
+    if (props.card) await $fetch(`/api/cards/${props.card.id}`, { method: "PUT", body: content });
+    else await $fetch("/api/cards", { method: "POST", body: { ...content, status } });
+    await refreshCards();
+    toast.success(props.card ? "카드를 고쳤어요." : "카드를 추가했어요.", { description: content.title });
+    emit("saved");
+  } catch (e) {
+    errors.value.form = apiErrorMessage(e, "저장하지 못했어요. 다시 시도해 주세요.");
+  }
   pending.value = false;
-  toast.success("카드를 추가했어요.", { description: title });
-  emit("saved");
 }
 </script>
 
@@ -44,8 +58,10 @@ async function handleSubmit() {
   <!-- .prevent: event.preventDefault()를 대신해 주는 수식어 -->
   <form novalidate @submit.prevent="handleSubmit">
     <DialogHeader>
-      <DialogTitle>카드 추가</DialogTitle>
-      <DialogDescription>공부할 주제를 카드로 만들어 보드에 추가하세요.</DialogDescription>
+      <DialogTitle>{{ card ? "카드 수정" : "카드 추가" }}</DialogTitle>
+      <DialogDescription>
+        {{ card ? "상태는 보드에서 카드를 옮겨 바꿉니다." : "공부할 주제를 카드로 만들어 보드에 추가하세요." }}
+      </DialogDescription>
     </DialogHeader>
 
     <FieldGroup class="py-4">
@@ -62,7 +78,7 @@ async function handleSubmit() {
         <FieldError v-if="errors.title">{{ errors.title }}</FieldError>
       </Field>
 
-      <Field>
+      <Field :data-invalid="errors.description ? true : undefined">
         <FieldLabel for="card-description">설명</FieldLabel>
         <Textarea
           id="card-description"
@@ -70,11 +86,13 @@ async function handleSubmit() {
           name="description"
           placeholder="무엇을 어디까지 공부할지 적어 두세요."
           :rows="3"
+          :aria-invalid="errors.description ? true : undefined"
         />
+        <FieldError v-if="errors.description">{{ errors.description }}</FieldError>
       </Field>
 
       <div class="grid gap-4 sm:grid-cols-2">
-        <Field>
+        <Field v-if="!card">
           <FieldLabel for="card-status">상태</FieldLabel>
           <Select v-model="form.status" name="status">
             <SelectTrigger id="card-status" class="w-full">
@@ -85,9 +103,16 @@ async function handleSubmit() {
             </SelectContent>
           </Select>
         </Field>
-        <Field>
+        <Field :data-invalid="errors.dueDate ? true : undefined">
           <FieldLabel for="card-due">마감일</FieldLabel>
-          <Input id="card-due" v-model="form.dueDate" name="dueDate" type="date" />
+          <Input
+            id="card-due"
+            v-model="form.dueDate"
+            name="dueDate"
+            type="date"
+            :aria-invalid="errors.dueDate ? true : undefined"
+          />
+          <FieldError v-if="errors.dueDate">{{ errors.dueDate }}</FieldError>
         </Field>
       </div>
 
@@ -103,6 +128,8 @@ async function handleSubmit() {
         <FieldDescription>쉼표로 구분해 최대 {{ MAX_TAGS }}개까지 입력하세요.</FieldDescription>
         <FieldError v-if="errors.tags">{{ errors.tags }}</FieldError>
       </Field>
+
+      <FieldError v-if="errors.form">{{ errors.form }}</FieldError>
     </FieldGroup>
 
     <DialogFooter>

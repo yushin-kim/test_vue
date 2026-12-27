@@ -77,8 +77,9 @@ app/                         브라우저와 화면
 │  └─ layout/                사이드바, 헤더, 테마 전환, 메뉴 목록(nav.ts)
 ├─ composables/              여러 화면이 함께 쓰는 로직
 ├─ features/
-│  ├─ cards/, board/         카드 타입·샘플 데이터·추가 폼, 보드 칸과 카드
-│  ├─ dashboard/             대시보드 구성 요소
+│  ├─ cards/, board/         카드 읽기·계산·추가 폼, 보드 칸·카드·필터
+│  ├─ dashboard/, stats/     대시보드와 학습 통계 구성 요소
+│  ├─ settings/              설정 저장(쿠키)과 프로필 폼
 │  ├─ help/                  도움말 페이지의 글(content.ts)
 │  ├─ showcase/              컨트롤 예제 (sections/forms·display·overlays·extras)
 │  ├─ learn/                 레슨 목록(lessons.ts), 공통 틀(LessonShell.vue), 레슨별 예제
@@ -87,7 +88,7 @@ app/                         브라우저와 화면
 server/                      서버에서만 실행
 ├─ api/                      REST API (파일 이름이 주소와 메서드)
 ├─ db/                       테이블 정의(schema.ts), DB 연결(index.ts)
-├─ features/                 메모·주기 작업의 DB 접근과 실행
+├─ features/                 카드·메모·주기 작업의 DB 접근과 실행
 ├─ plugins/scheduler.ts      서버가 켜질 때 스케줄러 시작
 └─ utils/                    API 공통 함수
 shared/                      화면과 서버가 함께 쓰는 타입과 Zod 규칙

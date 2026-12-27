@@ -8,28 +8,35 @@
 
 Nuxt는 **파일 이름이 곧 주소**입니다. `app/pages/`의 `.vue` 파일은 화면이 되고, `server/api/`의 `.ts` 파일은 API가 됩니다. API 파일 이름의 `.get`, `.post`는 메서드이고, `[id]`는 주소의 일부를 값으로 받는다는 뜻입니다.
 
-| 주소                                                        | 파일                         | 내용                     |
-| ----------------------------------------------------------- | ---------------------------- | ------------------------ |
-| `/`                                                         | `app/pages/index.vue`        | 대시보드 (샘플 데이터)   |
-| `/components`                                               | `app/pages/components.vue`   | 컨트롤 예제 63개         |
-| `/help`                                                     | `app/pages/help.vue`         | 도움말                   |
-| `/learn`                                                    | `app/pages/learn/index.vue`  | 학습 목차                |
-| `/learn/state` ~ `/learn/css-3d`                            | `app/pages/learn/<이름>.vue` | 화면 만들기 레슨 7개     |
-| `/learn/props` ~ `/learn/url-state`                         | `app/pages/learn/<이름>.vue` | Vue 더 배우기 레슨 8개   |
-| `/learn/ux-states` ~ `/learn/ux-a11y`                       | `app/pages/learn/<이름>.vue` | UX 다듬기 레슨 5개       |
-| `/learn/db-read`, `/learn/db-crud`, `/learn/rest-api`       | `app/pages/learn/<이름>.vue` | 데이터 다루기 레슨 3개   |
-| `/learn/scheduler`, `/learn/job-monitor`, `/learn/cron-api` | `app/pages/learn/<이름>.vue` | 백그라운드 작업 레슨 3개 |
+| 주소                                                        | 파일                         | 내용                                 |
+| ----------------------------------------------------------- | ---------------------------- | ------------------------------------ |
+| `/`                                                         | `app/pages/index.vue`        | 대시보드                             |
+| `/board`                                                    | `app/pages/board.vue`        | 보드: 카드 옮기기, 검색, 수정, 삭제  |
+| `/stats`                                                    | `app/pages/stats.vue`        | 학습 통계                            |
+| `/settings`                                                 | `app/pages/settings.vue`     | 설정: 프로필, 테마, 미리보기 카드 수 |
+| `/components`                                               | `app/pages/components.vue`   | 컨트롤 예제 63개                     |
+| `/help`                                                     | `app/pages/help.vue`         | 도움말                               |
+| `/learn`                                                    | `app/pages/learn/index.vue`  | 학습 목차                            |
+| `/learn/state` ~ `/learn/css-3d`                            | `app/pages/learn/<이름>.vue` | 화면 만들기 레슨 7개                 |
+| `/learn/props` ~ `/learn/url-state`                         | `app/pages/learn/<이름>.vue` | Vue 더 배우기 레슨 8개               |
+| `/learn/ux-states` ~ `/learn/ux-a11y`                       | `app/pages/learn/<이름>.vue` | UX 다듬기 레슨 5개                   |
+| `/learn/db-read`, `/learn/db-crud`, `/learn/rest-api`       | `app/pages/learn/<이름>.vue` | 데이터 다루기 레슨 3개               |
+| `/learn/scheduler`, `/learn/job-monitor`, `/learn/cron-api` | `app/pages/learn/<이름>.vue` | 백그라운드 작업 레슨 3개             |
 
-| API                                      | 파일                                                              |
-| ---------------------------------------- | ----------------------------------------------------------------- |
-| `GET`, `POST /api/memos`                 | `server/api/memos/index.get.ts`, `index.post.ts`                  |
-| `GET`, `PATCH`, `DELETE /api/memos/{id}` | `server/api/memos/[id].get.ts`, `[id].patch.ts`, `[id].delete.ts` |
-| `POST /api/memos/samples`                | `server/api/memos/samples.post.ts` (예시 메모 넣기)               |
-| `GET /api/jobs`                          | `server/api/jobs/index.get.ts` (작업 상태와 최근 기록)            |
-| `PATCH /api/jobs/{name}`                 | `server/api/jobs/[name]/index.patch.ts` (켜기·끄기, 주기)         |
-| `POST /api/jobs/{name}/run`              | `server/api/jobs/[name]/run.post.ts` (지금 실행)                  |
-| `GET /api/cron/{name}`                   | `server/api/cron/[name].get.ts` (외부 스케줄러용, 비밀 값 필요)   |
-| `GET /api/learn/...`                     | `server/api/learn/` (레슨 설명에만 쓰는 API)                      |
+| API                                      | 파일                                                                    |
+| ---------------------------------------- | ----------------------------------------------------------------------- |
+| `GET`, `POST /api/memos`                 | `server/api/memos/index.get.ts`, `index.post.ts`                        |
+| `GET`, `PATCH`, `DELETE /api/memos/{id}` | `server/api/memos/[id].get.ts`, `[id].patch.ts`, `[id].delete.ts`       |
+| `POST /api/memos/samples`                | `server/api/memos/samples.post.ts` (예시 메모 넣기)                     |
+| `GET`, `POST /api/cards`                 | `server/api/cards/index.get.ts`, `index.post.ts`                        |
+| `GET`, `PUT`, `DELETE /api/cards/{id}`   | `server/api/cards/[id]/index.get.ts`, `index.put.ts`, `index.delete.ts` |
+| `PATCH /api/cards/{id}/status`           | `server/api/cards/[id]/status.patch.ts` (칸 이동)                       |
+| `POST /api/cards/samples`                | `server/api/cards/samples.post.ts` (예시 카드 넣기)                     |
+| `GET /api/jobs`                          | `server/api/jobs/index.get.ts` (작업 상태와 최근 기록)                  |
+| `PATCH /api/jobs/{name}`                 | `server/api/jobs/[name]/index.patch.ts` (켜기·끄기, 주기)               |
+| `POST /api/jobs/{name}/run`              | `server/api/jobs/[name]/run.post.ts` (지금 실행)                        |
+| `GET /api/cron/{name}`                   | `server/api/cron/[name].get.ts` (외부 스케줄러용, 비밀 값 필요)         |
+| `GET /api/learn/...`                     | `server/api/learn/` (레슨 설명에만 쓰는 API)                            |
 
 레슨 목록과 순서는 `app/features/learn/lessons.ts` 한 곳에서 관리합니다. 사이드바, 헤더 제목, 학습 목차, 이전/다음 버튼이 모두 이 목록을 읽습니다.
 
@@ -124,6 +131,21 @@ React 프로젝트는 여기서 Server Action을 씁니다. Vue에는 없는 기
 | DELETE | `/api/memos/{id}` | 없음                                 | 204                           | 400, 404               |
 
 오류 본문은 모두 `{ "error": "메시지" }` 모양입니다.
+
+### 카드 (`/`, `/board`, `/stats`)
+
+세 화면은 `app/features/cards/useCards.ts`로 같은 카드 목록을 읽고, 숫자는 `summary.ts`에서 계산합니다. API 규칙은 `test-spring`의 카드 API와 같습니다.
+
+```
+읽기    useCards() ─ useFetch("/api/cards", { key: "cards" }) ─▶ server/api/cards/ ─▶ features/cards/queries.ts ─▶ PostgreSQL
+
+추가·수정·삭제   $fetch(...) → refreshCards()                      어느 화면에서 바꿔도 보고 있는 화면의 목록을 다시 읽음
+칸 이동          화면을 먼저 바꿈 → PATCH /api/cards/{id}/status   실패하면 그 카드만 되돌리고 "다시 시도"를 보여 줌
+```
+
+- 헤더의 ‘카드 추가’는 본문과 부모·자식 사이가 아니라서 `refresh`를 넘겨받을 수 없습니다. 그래서 `refreshNuxtData("cards")`로 이름(key)이 같은 데이터를 새로 읽습니다.
+- ‘오늘’과 한 주의 시작은 한국 시간으로 정합니다. (`shared/cards/day.ts`, `app/composables/useToday.ts`)
+- 설정(`/settings`)은 DB가 아니라 쿠키에 저장합니다. 서버도 읽을 수 있어서 처음부터 바뀐 이름으로 그립니다.
 
 ## 5. 요청 없이 도는 흐름: 주기 작업
 
