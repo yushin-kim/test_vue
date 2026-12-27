@@ -1,4 +1,12 @@
-import { BarChart3, Blocks, GraduationCap, KanbanSquare, LayoutDashboard, Settings } from "@lucide/vue";
+import {
+  BarChart3,
+  Blocks,
+  CircleQuestionMark,
+  GraduationCap,
+  KanbanSquare,
+  LayoutDashboard,
+  Settings,
+} from "@lucide/vue";
 import type { LucideIcon } from "@lucide/vue";
 
 import { lessonHref, lessons } from "@/features/learn/lessons";
@@ -9,6 +17,7 @@ export const mainNav: NavItem[] = [
   { title: "대시보드", href: "/", icon: LayoutDashboard },
   { title: "컨트롤 예제", href: "/components", icon: Blocks },
   { title: "학습 목차", href: "/learn", icon: GraduationCap },
+  { title: "도움말", href: "/help", icon: CircleQuestionMark },
 ];
 
 /** 아직 만들지 않은 화면. 만들면 mainNav로 옮긴다. */

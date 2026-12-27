@@ -79,6 +79,7 @@ app/                         브라우저와 화면
 ├─ features/
 │  ├─ cards/, board/         카드 타입·샘플 데이터·추가 폼, 보드 칸과 카드
 │  ├─ dashboard/             대시보드 구성 요소
+│  ├─ help/                  도움말 페이지의 글(content.ts)
 │  ├─ showcase/              컨트롤 예제 (sections/forms·display·overlays·extras)
 │  ├─ learn/                 레슨 목록(lessons.ts), 공통 틀(LessonShell.vue), 레슨별 예제
 │  └─ jobs/, memos/          주기 작업·메모 화면이 함께 쓰는 조각

@@ -12,6 +12,7 @@ Nuxt는 **파일 이름이 곧 주소**입니다. `app/pages/`의 `.vue` 파일�
 | ----------------------------------------------------------- | ---------------------------- | ------------------------ |
 | `/`                                                         | `app/pages/index.vue`        | 대시보드 (샘플 데이터)   |
 | `/components`                                               | `app/pages/components.vue`   | 컨트롤 예제 63개         |
+| `/help`                                                     | `app/pages/help.vue`         | 도움말                   |
 | `/learn`                                                    | `app/pages/learn/index.vue`  | 학습 목차                |
 | `/learn/state` ~ `/learn/css-3d`                            | `app/pages/learn/<이름>.vue` | 화면 만들기 레슨 7개     |
 | `/learn/props` ~ `/learn/url-state`                         | `app/pages/learn/<이름>.vue` | Vue 더 배우기 레슨 8개   |
