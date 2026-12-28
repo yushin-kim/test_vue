@@ -9,6 +9,13 @@ const CARDS_KEY = "cards";
 /** 카드를 바꾼 뒤 부른다. 어느 화면을 보고 있든 그 화면의 목록이 새로 읽힌다. */
 export const refreshCards = () => refreshNuxtData(CARDS_KEY);
 
+/** 칸 이동을 저장하고 바뀐 카드를 돌려받는다 */
+export const saveCardStatus = (id: number, status: CardStatus) =>
+  $fetch<StudyCard>(`/api/cards/${id}/status`, { method: "PATCH", body: { status } });
+
+/** 보드의 카드 제목과 상세 화면의 제목에 같은 이름을 붙이면, 화면이 바뀔 때 브라우저가 둘을 이어서 움직인다. */
+export const cardTransitionName = (id: number) => `card-title-${id}`;
+
 /** 카드 목록을 읽는다. key가 같으면 여러 컴포넌트가 데이터 하나를 함께 쓴다. */
 export function useCards() {
   const { data: cards, error } = useFetch<StudyCard[]>("/api/cards", { key: CARDS_KEY, lazy: true });
@@ -26,7 +33,7 @@ export function useCards() {
     moving.value.add(card.id);
     replace({ ...card, status });
     try {
-      replace(await $fetch<StudyCard>(`/api/cards/${card.id}/status`, { method: "PATCH", body: { status } }));
+      replace(await saveCardStatus(card.id, status));
     } catch (e) {
       replace(card);
       toast.error(apiErrorMessage(e, `‘${statusMeta[status].label}’ 칸으로 옮기지 못했어요.`), {

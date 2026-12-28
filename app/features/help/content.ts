@@ -12,6 +12,7 @@ export const screenGuides: Record<string, { summary: string; tips: string[] }> =
   "/board": {
     summary: "카드를 할 일, 진행 중, 완료 칸으로 옮기며 공부를 관리합니다.",
     tips: [
+      "카드를 누르면 상세 화면이 열립니다. 설명 전체와 추가·완료한 날을 보고, 상태를 바꿀 수 있습니다.",
       "카드를 끌어 놓거나, 카드의 `…` 메뉴에서 옮길 칸을 고릅니다. 수정과 삭제도 이 메뉴에 있습니다.",
       "검색어와 태그는 주소에 남아서, 새로고침하거나 주소를 복사해도 같은 화면이 나옵니다.",
     ],
@@ -71,7 +72,7 @@ export const faqs = [
     id: "db-error",
     question: "‘DB에서 카드를(메모를) 읽지 못했어요’가 나와요.",
     answer:
-      "PostgreSQL이 켜져 있는지, `.env`의 `DATABASE_URL`이 맞는지 확인하고 서버를 다시 켜세요. 테이블이 없다면 `test-react` 폴더에서 `npm run db:migrate`를 실행하세요. 대시보드, 보드, 학습 통계와 ‘데이터 다루기’, ‘백그라운드 작업’ 레슨을 뺀 화면은 DB 없이도 볼 수 있습니다.",
+      "PostgreSQL이 켜져 있는지, `.env`의 `DATABASE_URL`이 맞는지 확인하고 서버를 다시 켜세요. 테이블이 없다면 `test-react` 폴더에서 `npm run db:migrate`를 실행하세요. 대시보드, 보드, 카드 상세, 학습 통계와 ‘데이터 다루기’, ‘백그라운드 작업’ 레슨을 뺀 화면은 DB 없이도 볼 수 있습니다.",
   },
   {
     id: "shared-memo",

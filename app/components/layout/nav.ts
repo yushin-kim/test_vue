@@ -26,5 +26,6 @@ export const mainNav: NavItem[] = [
 export function titleForPath(pathname: string) {
   const lesson = lessons.find((l) => lessonHref(l.slug) === pathname);
   if (lesson) return `학습 · ${lesson.title}`;
+  if (pathname.startsWith("/cards/")) return "카드 상세";
   return mainNav.find((item) => item.href === pathname)?.title ?? "StudyBoard";
 }

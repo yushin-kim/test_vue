@@ -33,9 +33,17 @@ defineProps<{ cards: StudyCard[]; today: string }>();
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableRow v-for="card in cards" :key="card.id">
+          <TableRow v-for="card in cards" :key="card.id" class="group/row relative">
             <!-- w-full max-w-0: 남는 폭을 모두 쓰되, 긴 제목이 표를 밀어내지 않고 말줄임된다 -->
-            <TableCell class="w-full max-w-0 truncate font-medium">{{ card.title }}</TableCell>
+            <TableCell class="w-full max-w-0 truncate font-medium">
+              <!-- after:inset-0: 줄 전체를 누를 수 있게 넓힌다 -->
+              <NuxtLink
+                :to="`/cards/${card.id}`"
+                class="transition-colors outline-none group-hover/row:text-primary after:absolute after:inset-0 focus-visible:after:ring-3 focus-visible:after:ring-ring/50 focus-visible:after:ring-inset"
+              >
+                {{ card.title }}
+              </NuxtLink>
+            </TableCell>
             <TableCell><StatusLabel :status="card.status" /></TableCell>
             <TableCell class="hidden @3xl:table-cell">
               <TagList :tags="card.tags" :max="2" class="flex-nowrap" />

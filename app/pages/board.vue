@@ -1,16 +1,4 @@
 <script setup lang="ts">
-import { toast } from "vue-sonner";
-
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import BoardCard from "@/features/board/BoardCard.vue";
@@ -19,10 +7,10 @@ import BoardFilterBar from "@/features/board/BoardFilterBar.vue";
 import { useBoardFilter } from "@/features/board/useBoardFilter";
 import CardForm from "@/features/cards/CardForm.vue";
 import CardsState from "@/features/cards/CardsState.vue";
+import DeleteCardDialog from "@/features/cards/DeleteCardDialog.vue";
 import { groupByStatus } from "@/features/cards/summary";
 import { statusMeta, statusOrder, type CardStatus, type StudyCard } from "@/features/cards/types";
-import { refreshCards, useCards } from "@/features/cards/useCards";
-import { apiErrorMessage } from "@/lib/api-error";
+import { useCards } from "@/features/cards/useCards";
 import { cn } from "@/lib/utils";
 
 useHead({ title: "보드" });
@@ -74,25 +62,15 @@ function openRemove(card: StudyCard) {
   removing.value = card;
   removeOpen.value = true;
 }
-
-async function remove() {
-  const card = removing.value;
-  if (!card) return;
-  try {
-    await $fetch(`/api/cards/${card.id}`, { method: "DELETE" });
-    toast.success("카드를 삭제했어요.", { description: card.title });
-  } catch (e) {
-    toast.error(apiErrorMessage(e, "삭제하지 못했어요. 다시 시도해 주세요."));
-  }
-  await refreshCards();
-}
 </script>
 
 <template>
   <div class="space-y-6">
     <div class="space-y-1">
       <h2 class="text-2xl leading-8 font-bold tracking-tight">보드</h2>
-      <p class="text-sm text-muted-foreground">카드를 끌어 놓거나 카드의 메뉴를 눌러 다른 칸으로 옮기세요.</p>
+      <p class="text-sm text-muted-foreground">
+        카드를 누르면 자세히 볼 수 있어요. 끌어 놓거나 메뉴를 눌러 다른 칸으로 옮기세요.
+      </p>
     </div>
 
     <CardsState :cards="cards" :error="error">
@@ -155,19 +133,6 @@ async function remove() {
       </DialogContent>
     </Dialog>
 
-    <AlertDialog v-model:open="removeOpen">
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>카드를 삭제할까요?</AlertDialogTitle>
-          <AlertDialogDescription>
-            ‘{{ removing?.title }}’ 카드가 DB에서 지워집니다. 되돌릴 수 없어요.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel size="lg">취소</AlertDialogCancel>
-          <AlertDialogAction size="lg" variant="destructive" @click="remove">삭제</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <DeleteCardDialog v-model:open="removeOpen" :card="removing" />
   </div>
 </template>

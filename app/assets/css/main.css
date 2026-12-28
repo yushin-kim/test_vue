@@ -209,6 +209,13 @@
   @apply transition-colors hover:text-foreground focus-visible:text-foreground;
 }
 
+/* 카드 상세로 갈 때의 전환 효과. 켜는 곳은 app/pages/cards/[id].vue, '동작 줄이기'를 켜면 Nuxt가 실행하지 않는다. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 200ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

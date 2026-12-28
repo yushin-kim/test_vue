@@ -10,11 +10,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { statusMeta, statusOrder, type CardStatus, type StudyCard } from "@/features/cards/types";
-import { cn } from "@/lib/utils";
 
 import CardItem from "./CardItem.vue";
 
-/** 보드의 카드: 끌거나 메뉴로 칸을 옮긴다. 끌기가 어려운 터치 화면과 키보드에서는 메뉴를 쓴다. */
+/** 보드의 카드: 누르면 상세로 가고, 끌거나 메뉴로 칸을 옮긴다. 끌기가 어려운 터치 화면과 키보드에서는 메뉴를 쓴다. */
 const props = defineProps<{ card: StudyCard; today: string; moving: boolean }>();
 defineEmits<{ move: [status: CardStatus]; edit: []; remove: [] }>();
 
@@ -22,19 +21,14 @@ const targets = computed(() => statusOrder.filter((s) => s !== props.card.status
 </script>
 
 <template>
-  <CardItem
-    :card="card"
-    :today="today"
-    :draggable="!moving"
-    :class="cn('cursor-grab active:cursor-grabbing', moving && 'opacity-60')"
-  >
+  <CardItem :card="card" :today="today" :draggable="!moving" :class="{ 'opacity-60': moving }">
     <template #action>
       <DropdownMenu>
         <DropdownMenuTrigger as-child>
           <Button
             variant="ghost"
             size="icon-lg"
-            class="-my-2 -mr-2"
+            class="relative z-10 -my-2 -mr-2"
             :aria-label="`${card.title} 메뉴`"
             :disabled="moving"
           >

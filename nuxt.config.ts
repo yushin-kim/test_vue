@@ -10,10 +10,14 @@ export default defineNuxtConfig({
   // 어디서 온 컴포넌트인지 코드에 드러나서 따라 읽기 쉽고, test-react와 나란히 비교하기도 좋다.
   components: { dirs: [] },
 
+  // 화면을 옮길 때의 전환 효과(View Transitions). 기본은 끄고, 카드 상세처럼 필요한 페이지만 definePageMeta로 켠다.
+  experimental: { viewTransition: true },
+
   // <html class="dark">로 다크 모드를 켠다 (test-react의 next-themes와 같은 역할)
   colorMode: { classSuffix: "", preference: "system", fallback: "light", disableTransition: true },
 
   app: {
+    viewTransition: false,
     head: {
       htmlAttrs: { lang: "ko", class: "h-full antialiased" },
       bodyAttrs: { class: "min-h-full" },
